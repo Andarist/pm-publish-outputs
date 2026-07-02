@@ -354,7 +354,7 @@ exports[`yarn@4 > 1. publish need-login (noTTY) 1`] = `
   "stdout": "{"file":"package.json"}
 {"file":"pnpm-workspace.yaml"}
 {"type":"error","name":33,"displayName":"YN0033","indent":"","data":"No authentication configured for request"}
-{"type":"error","name":0,"displayName":"YN0000","indent":"","data":"Failed with errors in 0s 18ms"}
+{"type":"error","name":0,"displayName":"YN0000","indent":"","data":"Failed with errors in [duration]"}
 ",
 }
 `;
@@ -369,7 +369,21 @@ exports[`yarn@4 > 2. publish not allowed (noTTY) 1`] = `
 {"type":"error","name":35,"displayName":"YN0035","indent":"","data":"  Response Code: 403 (Forbidden)"}
 {"type":"error","name":35,"displayName":"YN0035","indent":"","data":"  Request Method: PUT"}
 {"type":"error","name":35,"displayName":"YN0035","indent":"","data":"  Request URL: https://registry.npmjs.org/[pkg-name]"}
-{"type":"error","name":0,"displayName":"YN0000","indent":"","data":"Failed with errors in 0s 343ms"}
+{"type":"error","name":0,"displayName":"YN0000","indent":"","data":"Failed with errors in [duration]"}
+",
+}
+`;
+
+exports[`yarn@4 > 3. publish need-2fa (noTTY) 1`] = `
+{
+  "code": 1,
+  "stderr": "",
+  "stdout": "{"file":"package.json"}
+{"file":"pnpm-workspace.yaml"}
+? One-time password: › ✔ One-time password: · ******✔ One-time password: · ******✔ One-time password: · ******✔ One-time password: · ******✔ One-time password: · ******✔ One-time password: · ******✔ One-time password: · ******
+
+{"type":"error","name":41,"displayName":"YN0041","indent":"","data":"Invalid OTP token"}
+{"type":"error","name":0,"displayName":"YN0000","indent":"","data":"Failed with errors in [duration]"}
 ",
 }
 `;
@@ -384,7 +398,7 @@ exports[`yarn@4 > 4. publish already-published (noTTY) 1`] = `
 {"type":"error","name":35,"displayName":"YN0035","indent":"","data":"  Response Code: 403 (Forbidden)"}
 {"type":"error","name":35,"displayName":"YN0035","indent":"","data":"  Request Method: PUT"}
 {"type":"error","name":35,"displayName":"YN0035","indent":"","data":"  Request URL: https://registry.npmjs.org/[pkg-name]"}
-{"type":"error","name":0,"displayName":"YN0000","indent":"","data":"Failed with errors in 0s 706ms"}
+{"type":"error","name":0,"displayName":"YN0000","indent":"","data":"Failed with errors in [duration]"}
 ",
 }
 `;

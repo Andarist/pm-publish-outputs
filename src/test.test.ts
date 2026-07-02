@@ -64,6 +64,8 @@ const cleanOutput = (output: string) =>
 		.replace(/\d{4}-\d{1,2}-\d{1,2}/g, "[date]")
 		// redact times
 		.replace(/\d{1,2}[:_-]\d{1,2}[:_-]\d{1,2}(?:[:_-]\d{3})?Z?/g, "[time]")
+		// redact command durations
+		.replace(/\b\d+s \d+ms\b/g, "[duration]")
 		// redact machine-specific npm cache path
 		.replace(
 			/(?:[A-Za-z]:)?(?:[/\\][^"'\n/\\]+)*[/\\]\.?npm[/\\]_logs[/\\]\[date\]T\[time\]-debug-0\.log/g,
@@ -254,7 +256,7 @@ const pmFuncs = {
 } as const
 
 const publishArgs = {
-	pnpm: (version: string, _options?: { otp?: string }) => [
+	pnpm: (version: string) => [
 		"exec",
 		`pnpm@${version}`,
 		"--",
@@ -263,15 +265,8 @@ const publishArgs = {
 		"--json",
 		"--no-git-checks",
 	],
-	npm: (version: string, _options?: { otp?: string }) => [
-		"exec",
-		`npm@${version}`,
-		"--",
-		"npm",
-		"publish",
-		"--json",
-	],
-	yarn: (version: string, options?: { otp?: string }) => [
+	npm: (version: string) => ["exec", `npm@${version}`, "--", "npm", "publish", "--json"],
+	yarn: (version: string) => [
 		"exec",
 		`yarn@${version}`,
 		"--",
@@ -281,12 +276,8 @@ const publishArgs = {
 		"--json",
 		"--access",
 		"public",
-		...(options?.otp == null ? [] : ["--otp", options.otp]),
 	],
-} satisfies Record<
-	keyof typeof instances,
-	(version: string, options?: { otp?: string }) => string[]
->
+} satisfies Record<keyof typeof instances, (version: string) => string[]>
 
 async function updateTestManifest(fn: (manifest: { version: string }) => void) {
 	const filePath = path.join(testPackageDir, "package.json")
@@ -338,11 +329,7 @@ for (const key in instances) {
 			it("1. publish need-login (noTTY)", async () => {
 				await bumpTestManifest()
 
-				const result = await x(
-					"mise",
-					publishArgs[pmName](version, { otp: "000000" }),
-					execOptions(),
-				)
+				const result = await x("mise", publishArgs[pmName](version), execOptions())
 
 				assertMatchesSnapshot(result)
 			})
@@ -360,7 +347,10 @@ for (const key in instances) {
 				await bumpTestManifest()
 				await pmFuncs[pmName].login(env.NPM_WRITE_NO_BYPASS_TOKEN)
 
-				const result = await x("mise", publishArgs[pmName](version), execOptions())
+				const result = await x("mise", publishArgs[pmName](version), {
+					...execOptions(),
+					...(pmName === "yarn" ? { stdin: "000000\n" } : {}),
+				})
 
 				assertMatchesSnapshot(result)
 			})
