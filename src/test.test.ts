@@ -66,6 +66,8 @@ const cleanOutput = (output: string) =>
 		.replace(/\d{1,2}[:_-]\d{1,2}[:_-]\d{1,2}(?:[:_-]\d{3})?Z?/g, "[time]")
 		// redact command durations
 		.replace(/\b\d+s \d+ms\b/g, "[duration]")
+		// redact node process ids
+		.replace(/\(node:\d+\)/g, "(node:[pid])")
 		// redact machine-specific npm cache path
 		.replace(
 			/(?:[A-Za-z]:)?(?:[/\\][^"'\n/\\]+)*[/\\]\.?npm[/\\]_logs[/\\]\[date\]T\[time\]-debug-0\.log/g,
@@ -101,7 +103,7 @@ const execOptions = (tty: "tty" | "no-tty" = "no-tty"): Partial<Options> => ({
 const instances = {
 	pnpm: ["10", "11"],
 	npm: ["10", "11"],
-	yarn: ["3", "4"],
+	yarn: ["1", "3", "4"],
 } as const
 
 const keep = new Set(["pnpm@11"])
@@ -250,6 +252,10 @@ const pmFuncs = {
 			await fs.writeFile(path.join(testPackageDir, ".yarnrc.yml"), yarnAuthConfig())
 		},
 		login: async (token: string) => {
+			await fs.writeFile(
+				path.join(testPackageDir, ".npmrc"),
+				`//registry.npmjs.org/:_authToken=${token}`,
+			)
 			await fs.writeFile(path.join(testPackageDir, ".yarnrc.yml"), yarnAuthConfig(token))
 		},
 	},
@@ -266,17 +272,23 @@ const publishArgs = {
 		"--no-git-checks",
 	],
 	npm: (version: string) => ["exec", `npm@${version}`, "--", "npm", "publish", "--json"],
-	yarn: (version: string) => [
-		"exec",
-		`yarn@${version}`,
-		"--",
-		"yarn",
-		"npm",
-		"publish",
-		"--json",
-		"--access",
-		"public",
-	],
+	yarn: (version: string) =>
+		version === "1"
+			? [
+					"exec",
+					`yarn@${version}`,
+					"--",
+					"yarn",
+					"publish",
+					"--json",
+					"--non-interactive",
+					"--access",
+					"public",
+					"--no-git-tag-version",
+					"--registry",
+					"https://registry.npmjs.org",
+				]
+			: ["exec", `yarn@${version}`, "--", "yarn", "npm", "publish", "--json", "--access", "public"],
 } satisfies Record<keyof typeof instances, (version: string) => string[]>
 
 async function updateTestManifest(fn: (manifest: { version: string }) => void) {

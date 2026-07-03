@@ -303,6 +303,68 @@ exports[`pnpm@11 > 4. publish already-published (noTTY) 1`] = `
 }
 `;
 
+exports[`yarn@1 > 1. publish need-login (noTTY) 1`] = `
+{
+  "code": 1,
+  "stderr": "{"type":"error","data":"No token found and can't prompt for login when running with --non-interactive."}
+",
+  "stdout": "{"type":"step","data":{"message":"Bumping version","current":1,"total":4}}
+{"type":"info","data":"Current version: [next-version]"}
+{"type":"step","data":{"message":"Logging in","current":2,"total":4}}
+{"type":"info","data":"Visit https://yarnpkg.com/en/docs/cli/publish for documentation about this command."}
+",
+}
+`;
+
+exports[`yarn@1 > 2. publish not allowed (noTTY) 1`] = `
+{
+  "code": 1,
+  "stderr": "(node:[pid]) [DEP0169] DeprecationWarning: \`url.parse()\` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for \`url.parse()\` vulnerabilities.
+(Use \`node --trace-deprecation ...\` to show where the warning was created)
+{"type":"error","data":"Couldn't publish package: \\"https://registry.npmjs.org/[pkg-name]: You may not perform that action with these credentials.\\""}
+",
+  "stdout": "{"type":"step","data":{"message":"Bumping version","current":1,"total":4}}
+{"type":"info","data":"Current version: [next-version]"}
+{"type":"step","data":{"message":"Logging in","current":2,"total":4}}
+{"type":"step","data":{"message":"Publishing","current":3,"total":4}}
+{"type":"info","data":"Visit https://yarnpkg.com/en/docs/cli/publish for documentation about this command."}
+",
+}
+`;
+
+exports[`yarn@1 > 3. publish need-2fa (noTTY) 1`] = `
+{
+  "code": 1,
+  "stderr": "(node:[pid]) [DEP0169] DeprecationWarning: \`url.parse()\` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for \`url.parse()\` vulnerabilities.
+(Use \`node --trace-deprecation ...\` to show where the warning was created)
+{"type":"error","data":"Couldn't publish package: \\"Not implemented\\""}
+",
+  "stdout": "{"type":"step","data":{"message":"Bumping version","current":1,"total":4}}
+{"type":"info","data":"Current version: [next-version]"}
+{"type":"step","data":{"message":"Logging in","current":2,"total":4}}
+{"type":"step","data":{"message":"Publishing","current":3,"total":4}}
+{"type":"info","data":"Two factor authentication enabled."}
+{"type":"info","data":"Visit https://yarnpkg.com/en/docs/cli/publish for documentation about this command."}
+",
+}
+`;
+
+exports[`yarn@1 > 4. publish already-published (noTTY) 1`] = `
+{
+  "code": 1,
+  "stderr": "(node:[pid]) [DEP0169] DeprecationWarning: \`url.parse()\` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for \`url.parse()\` vulnerabilities.
+(Use \`node --trace-deprecation ...\` to show where the warning was created)
+{"type":"error","data":"Couldn't publish package: \\"https://registry.npmjs.org/[pkg-name]: You cannot publish over the previously published versions: [current-version].\\""}
+",
+  "stdout": "{"type":"step","data":{"message":"Bumping version","current":1,"total":4}}
+{"type":"info","data":"Current version: [current-version]"}
+{"type":"step","data":{"message":"Logging in","current":2,"total":4}}
+{"type":"step","data":{"message":"Publishing","current":3,"total":4}}
+{"type":"info","data":"Visit https://yarnpkg.com/en/docs/cli/publish for documentation about this command."}
+",
+}
+`;
+
 exports[`yarn@3 > 1. publish need-login (noTTY) 1`] = `
 {
   "code": 1,
@@ -363,7 +425,8 @@ exports[`yarn@4 > 2. publish not allowed (noTTY) 1`] = `
 {
   "code": 1,
   "stderr": "",
-  "stdout": "{"file":"package.json"}
+  "stdout": "{"file":".npmrc"}
+{"file":"package.json"}
 {"file":"pnpm-workspace.yaml"}
 {"type":"error","name":35,"displayName":"YN0035","indent":"","data":"You may not perform that action with these credentials."}
 {"type":"error","name":35,"displayName":"YN0035","indent":"","data":"  Response Code: 403 (Forbidden)"}
@@ -378,7 +441,8 @@ exports[`yarn@4 > 3. publish need-2fa (noTTY) 1`] = `
 {
   "code": 1,
   "stderr": "",
-  "stdout": "{"file":"package.json"}
+  "stdout": "{"file":".npmrc"}
+{"file":"package.json"}
 {"file":"pnpm-workspace.yaml"}
 ? One-time password: › ✔ One-time password: · ******✔ One-time password: · ******✔ One-time password: · ******✔ One-time password: · ******✔ One-time password: · ******✔ One-time password: · ******✔ One-time password: · ******
 
@@ -392,7 +456,8 @@ exports[`yarn@4 > 4. publish already-published (noTTY) 1`] = `
 {
   "code": 1,
   "stderr": "",
-  "stdout": "{"file":"package.json"}
+  "stdout": "{"file":".npmrc"}
+{"file":"package.json"}
 {"file":"pnpm-workspace.yaml"}
 {"type":"error","name":35,"displayName":"YN0035","indent":"","data":"You cannot publish over the previously published versions: [current-version]."}
 {"type":"error","name":35,"displayName":"YN0035","indent":"","data":"  Response Code: 403 (Forbidden)"}
